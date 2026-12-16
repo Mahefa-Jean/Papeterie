@@ -84,12 +84,27 @@ $twig->addGlobal('app_env', $config->env());
 $twig->addGlobal('base_url', $config->baseUrl());
 
 // Map Flight render → Twig (single documented view path)
-$app->map('render', function (string $template, array $data = []) use ($app, $twig) {
+$app->map('renderTwig', function (string $template, array $data = []) use ($app, $twig) {
     // Allow "welcome" or "welcome.twig"
     if (substr($template, -5) !== '.twig') {
         $template .= '.twig';
     }
     $app->response()->write($twig->render($template, $data));
+});
+
+$app->map('render', function (string $template, array $data = []) use ($app, $viewsPath) {
+    $root = realpath($viewsPath);
+    $file = realpath($viewsPath . '/' . $template . '.php');
+
+    if ($root === false || $file === false
+        || strpos($file, $root . DIRECTORY_SEPARATOR) !== 0) {
+        throw new RuntimeException('Vue PHP introuvable.');
+    }
+
+    extract($data, EXTR_SKIP);
+    ob_start();
+    include $file;
+    $app->response()->write(ob_get_clean());
 });
 
 // ---------------------------------------------------------------------------
