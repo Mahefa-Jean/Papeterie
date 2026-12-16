@@ -13,10 +13,10 @@ INSERT OR IGNORE INTO role (id, role_name, created_at, updated_at) VALUES
 
 -- 2. Comptes utilisateurs (mots de passe fictifs hachés pour démonstration)
 INSERT OR IGNORE INTO user (id, full_name, email, password_hash, role_id, is_active, created_at, updated_at) VALUES
-(1, 'Nadia Rakoto', 'nadia.admin@papeterie-demo.mg', '$2b$12$exempleHashAdminPapeterieDemo1234567890', 4, 1, '2026-12-01 08:15:00', '2026-12-01 08:15:00'),
-(2, 'Hery Andria', 'hery.gestion@papeterie-demo.mg', '$2b$12$exempleHashGestionPapeterieDemo12345678', 3, 1, '2026-12-01 08:20:00', '2026-12-01 08:20:00'),
-(3, 'Miora Rasoa', 'miora.employe@papeterie-demo.mg', '$2b$12$exempleHashEmployePapeterieDemo12345678', 2, 1, '2026-12-01 08:30:00', '2026-12-01 08:30:00'),
-(4, 'Toky Ranaivo', 'toky.inactif@papeterie-demo.mg', '$2b$12$exempleHashInactifPapeterieDemo1234567', 2, 0, '2026-12-02 09:00:00', '2026-12-05 14:10:00');
+(1, 'Nadia Rakoto', 'nadia.admin@papeterie-demo.mg', '$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 4, 1, '2026-12-01 08:15:00', '2026-12-01 08:15:00'),
+(2, 'Hery Andria', 'hery.gestion@papeterie-demo.mg', '$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 3, 1, '2026-12-01 08:20:00', '2026-12-01 08:20:00'),
+(3, 'Miora Rasoa', 'miora.employe@papeterie-demo.mg', '$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 2, 1, '2026-12-01 08:30:00', '2026-12-01 08:30:00'),
+(4, 'Toky Ranaivo', 'toky.inactif@papeterie-demo.mg', '$2b$12$R9h/cIPz0gi.URNNX3kh2OPST9/PgBkqquzi.Ss7KIUgO2t0jWMUW', 2, 0, '2026-12-02 09:00:00', '2026-12-05 14:10:00');
 
 -- 3. Types de clients
 INSERT OR IGNORE INTO customer_type (id, name, created_at, updated_at) VALUES
