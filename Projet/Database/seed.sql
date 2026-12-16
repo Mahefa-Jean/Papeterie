@@ -1,6 +1,6 @@
 -- Jeu de données de test et de démonstration (seed.sql)
 -- Contexte : Application de gestion d'une papeterie (SQLite)
--- Compatible avec le schéma SQLite (avec colonne image_url sur product)
+-- Compatible avec le schéma SQLite (colonne image obligatoire sur product)
 
 PRAGMA foreign_keys = ON;
 
@@ -39,12 +39,12 @@ INSERT OR IGNORE INTO category (id, name, description) VALUES
 (3, 'Bureautique & classement', 'Classeurs, chemises, agrafeuses, trombones et rubans adhésifs'),
 (4, 'Beaux-arts & géométrie', 'Peintures, pinceaux, règles, compas et feuilles à dessin');
 
--- 6. Produits de papeterie (avec image_url, seuil d'alerte et cas de stock bas)
-INSERT OR IGNORE INTO product (id, category_id, sku, name, image_url, unit_price, stock_quantity, reorder_threshold, is_active, created_at, updated_at) VALUES
+-- 6. Produits de papeterie (avec image, seuil d'alerte et cas de stock bas)
+INSERT OR IGNORE INTO product (id, category_id, sku, name, image, unit_price, stock_quantity, reorder_threshold, is_active, created_at, updated_at) VALUES
 (1, 1, 'PAP-A4-80G', 'Ramette papier A4 80g (500 feuilles)', '/uploads/products/ramette-a4-80g.jpg', 28000.00, 120, 25, 1, '2026-12-01 10:00:00', '2026-12-01 10:00:00'),
 (2, 1, 'CAH-96P-SPIR', 'Cahier grand format 96 pages spirale', '/uploads/products/cahier-96p-spirale.jpg', 6500.00, 8, 15, 1, '2026-12-01 10:05:00', '2026-12-01 10:05:00'),
 (3, 2, 'STY-BIL-BLEU', 'Stylo bille pointe moyenne bleu (boîte de 12)', '/uploads/products/stylo-bille-bleu.jpg', 9000.00, 45, 10, 1, '2026-12-01 10:10:00', '2026-12-01 10:10:00'),
-(4, 2, 'SUR-FLU-JAUNE', 'Surligneur fluo jaune', NULL, 2500.00, 4, 10, 1, '2026-12-01 10:15:00', '2026-12-01 10:15:00'),
+(4, 2, 'SUR-FLU-JAUNE', 'Surligneur fluo jaune', '/uploads/products/surligneur-fluo-jaune.jpg', 2500.00, 4, 10, 1, '2026-12-01 10:15:00', '2026-12-01 10:15:00'),
 (5, 3, 'CLA-LEV-A4', 'Classeur à levier dos 75mm A4', '/uploads/products/classeur-levier-a4.jpg', 12000.00, 30, 8, 1, '2026-12-01 10:20:00', '2026-12-01 10:20:00'),
 (6, 4, 'GEO-KIT-ECOLE', 'Kit géométrie règle + équerre + rapporteur', '/uploads/products/kit-geometrie.jpg', 5500.00, 0, 5, 0, '2026-12-01 10:25:00', '2026-12-06 11:00:00');
 
