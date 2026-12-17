@@ -13,6 +13,7 @@ mon-projet/
 ```
 
 Le cycle de vie minimal repose sur trois étapes dans `index.php` :
+
 1. **Chargement** de l'autoloader.
 2. **Déclaration** des routes et services.
 3. **Démarrage** avec `Flight::start()`.
