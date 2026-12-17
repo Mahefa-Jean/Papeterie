@@ -30,6 +30,10 @@ if (!isset($app) || !($app instanceof Engine) || !($config instanceof Config)) {
     return;
 }
 
+if (!defined('BASE_URL')) {
+    define('BASE_URL', $config->baseUrl());
+}
+
 // ---------------------------------------------------------------------------
 // Tracy
 // ---------------------------------------------------------------------------

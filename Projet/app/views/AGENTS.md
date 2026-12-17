@@ -17,7 +17,7 @@ HTML (and fragments) only. **Twig** under `app/views/`. No PHP view files for ne
    {% block body %}…{% endblock %}
    ```
 
-3. **Globals available:** `csp_nonce`, `app_env`, `base_url` (from services). Prefer these over hardcoding hosts.
+3. **Globals available:** Twig receives `csp_nonce`, `app_env`, and `base_url` (from services). Existing PHP views can use the `BASE_URL` constant, initialized from the app base URL configuration; escape it with `htmlspecialchars()` when outputting it. Prefer Twig for new UI.
 4. **Escaping:** Twig escapes by default. **Do not** use `|raw` unless content is trusted and you accept XSS risk (see SECURITY.md).
 5. **No business logic:** no DB calls, no `$_ENV`, no Flight facades in templates. Pass data from the controller.
 6. **Links:** `{{ base_url }}posts` — Twig global is always normalized with a trailing slash (`Config::baseUrl()`), so `/` or `/myapp` both join correctly.
